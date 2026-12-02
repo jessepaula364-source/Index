@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protocolo Ômega — A potência máxima da IA por R$ 19,90</title>
+<meta name="description" content="Método direto + biblioteca de prompts prontos para fazer qualquer IA entregar o máximo. Oferta de R$ 19,90 por tempo limitado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#04050d; --panel:#0a0d20; --panel2:#111533;
+  --cyan:#00f0ff; --mag:#ff2bd6; --violet:#7a3cff; --volt:#d4ff3a;
+  --text:#e8ecff; --muted:#9aa3c7;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Chakra Petch",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--void);color:var(--text);line-height:1.6;font-size:17px;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(60% 40% at 12% 0%,rgba(122,60,255,.38),transparent 70%),
+    radial-gradient(50% 40% at 100% 28%,rgba(255,43,214,.24),transparent 70%),
+    radial-gradient(60% 40% at 0% 88%,rgba(0,240,255,.2),transparent 70%),
+    var(--void);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,240,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,255,.07) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);
+  mask-image:linear-gradient(to bottom,#000,transparent 85%);
+}
+
+/* ---------- Cronômetro fixo no topo ---------- */
+.bar{
+  position:sticky;top:0;z-index:50;text-align:center;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;
+  background:rgba(4,5,13,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--mag);
+  box-shadow:0 0 26px rgba(255,43,214,.4);
+}
+.bar p{font-size:13px;color:var(--muted);margin-bottom:4px}
+.bar p b{color:var(--volt);font-weight:700}
+.clock{display:flex;justify-content:center;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.seg{
+  min-width:54px;padding:1px 8px;background:#000;border:1px solid var(--cyan);
+  color:var(--cyan);font-weight:700;font-size:30px;line-height:1.25;letter-spacing:.04em;
+  text-shadow:0 0 12px var(--cyan);
+  box-shadow:inset 0 0 12px rgba(0,240,255,.25),0 0 14px rgba(0,240,255,.28);
+}
+.sep{color:var(--mag);font-size:26px;font-weight:700;text-shadow:0 0 10px var(--mag)}
+.mini{font-weight:700;color:var(--cyan);text-shadow:0 0 10px rgba(0,240,255,.7);font-variant-numeric:tabular-nums}
+
+/* ---------- Estrutura ---------- */
+main{max-width:780px;margin:0 auto;padding:0 18px calc(40px + env(safe-area-inset-bottom,0px))}
+section{padding:44px 0}
+h1,h2,h3{font-weight:700;line-height:1.12}
+h2{font-size:clamp(1.65rem,6.4vw,2.5rem);margin-bottom:18px;text-shadow:0 0 22px rgba(0,240,255,.45)}
+h3{font-size:1.08rem;margin-bottom:4px}
+p+p{margin-top:14px}
+strong{color:#fff}
+
+.panel{
+  --cut:16px;padding:1px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet) 50%,var(--mag));
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+}
+.panel>.in{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  padding:24px 22px;clip-path:inherit;
+}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding-top:42px;position:relative}
+.hero::before{
+  content:"";position:absolute;inset:0 -18px;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
+}
+.hero h1{
+  font-size:clamp(2.3rem,10.5vw,4.6rem);letter-spacing:-.01em;
+  background:linear-gradient(95deg,var(--cyan) 5%,#a98bff 50%,var(--mag) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(0,240,255,.35));
+  animation:glitch 6s steps(1) infinite;
+}
+@keyframes glitch{
+  0%,92%,100%{filter:drop-shadow(0 0 18px rgba(0,240,255,.35));transform:none}
+  93%{filter:drop-shadow(3px 0 var(--cyan)) drop-shadow(-3px 0 var(--mag));transform:translateX(-2px)}
+  95%{filter:drop-shadow(-3px 0 var(--cyan)) drop-shadow(3px 0 var(--mag));transform:translateX(2px)}
+  97%{filter:drop-shadow(0 0 18px rgba(255,43,214,.45));transform:none}
+}
+.hero .lead{font-size:1.15rem;color:var(--muted);margin:20px auto 0;max-width:600px}
+.hero .lead strong{color:var(--text)}
+
+.price-box{margin:30px auto 0;max-width:420px}
+.price-box .old{color:var(--muted);text-decoration:line-through;font-size:1rem}
+.price{
+  font-weight:700;color:var(--volt);line-height:1;margin:4px 0 6px;
+  font-size:clamp(3.4rem,17vw,5.6rem);text-shadow:0 0 26px rgba(212,255,58,.55);
+}
+.price small{font-size:.38em;margin-right:4px;vertical-align:.7em}
+.price-box .once{color:var(--muted);font-size:.95rem}
+
+/* ---------- Botão de ação (CTA) ---------- */
+.cta-wrap{
+  display:block;max-width:560px;margin:26px auto 0;
+  filter:drop-shadow(0 0 16px rgba(255,43,214,.6)) drop-shadow(0 0 42px rgba(122,60,255,.45));
+}
+.cta{
+  display:block;text-align:center;text-decoration:none;color:#fff;font-weight:700;
+  padding:21px 22px;font-size:clamp(1.05rem,4.7vw,1.35rem);line-height:1.25;
+  text-shadow:0 1px 0 rgba(0,0,0,.45);
+  background:linear-gradient(100deg,var(--mag),var(--violet) 55%,var(--cyan));
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+.cta:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
+@keyframes pulse{50%{filter:brightness(1.28)}}
+.cta-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px}
+.cta-note b{color:var(--text)}
+
+/* ---------- O que é: camadas ---------- */
+.layers{display:grid;gap:12px;margin-top:22px}
+.layer{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;background:rgba(0,0,0,.35);border:1px solid rgba(0,240,255,.2)}
+.layer .n{
+  flex:none;width:36px;height:36px;display:grid;place-items:center;font-weight:700;color:#000;
+  background:linear-gradient(135deg,var(--cyan),var(--mag));
+  clip-path:polygon(25% 0,100% 0,75% 100%,0 100%);
+}
+.layer p{color:var(--muted);font-size:.98rem;margin:0}
+
+/* ---------- Pra que serve ---------- */
+.grid{display:grid;gap:14px}
+.card{
+  --c:var(--cyan);
+  padding:16px 18px;background:rgba(17,21,51,.75);border:1px solid rgba(255,255,255,.07);border-left:3px solid var(--c);
+  box-shadow:-8px 0 22px -12px var(--c);
+}
+.card:nth-child(3n+2){--c:var(--mag)}
+.card:nth-child(3n){--c:var(--volt)}
+.card p{color:var(--muted);font-size:.97rem;margin:0}
+
+/* ---------- Prova social ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;text-align:center}
+.stat{padding:14px 6px;background:rgba(0,0,0,.4);border:1px solid rgba(0,240,255,.25)}
+.stat b{display:block;font-size:clamp(1.3rem,6vw,2rem);line-height:1.1;color:var(--cyan);text-shadow:0 0 14px rgba(0,240,255,.6)}
+.stat:nth-child(2) b{color:var(--mag);text-shadow:0 0 14px rgba(255,43,214,.6)}
+.stat:nth-child(3) b{color:var(--volt);text-shadow:0 0 14px rgba(212,255,58,.55)}
+.stat span{font-size:.8rem;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+.quote{display:flex;gap:14px}
+.avatar{
+  flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-weight:700;color:#000;background:linear-gradient(135deg,var(--cyan),var(--mag));
+  box-shadow:0 0 16px rgba(0,240,255,.5);
+}
+.quote p{font-size:1rem;margin:0}
+.quote .who{margin-top:8px;font-size:.88rem;color:var(--muted)}
+.quote .who b{color:var(--cyan)}
+.stars{color:var(--volt);letter-spacing:2px;font-size:.95rem;margin-bottom:4px;text-shadow:0 0 10px rgba(212,255,58,.6)}
+
+/* ---------- Oferta ---------- */
+.offer{text-align:center}
+.offer ul{list-style:none;text-align:left;margin:22px auto 0;max-width:460px;display:grid;gap:10px}
+.offer li{padding-left:30px;position:relative}
+.offer li::before{
+  content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;background:var(--volt);
+  box-shadow:0 0 12px var(--volt);clip-path:polygon(0 50%,35% 50%,35% 0,100% 0,100% 100%,35% 100%,35% 50%);
+  transform:rotate(45deg) scale(.8);
+}
+.offer li em{font-style:normal;color:var(--mag);font-weight:600}
+.timer-line{margin-top:20px;color:var(--muted);font-size:.95rem}
+
+/* ---------- FAQ ---------- */
+details{background:rgba(17,21,51,.75);border:1px solid rgba(0,240,255,.22);margin-bottom:10px}
+details[open]{border-color:var(--mag);box-shadow:0 0 18px -6px var(--mag)}
+summary{
+  cursor:pointer;list-style:none;padding:16px 48px 16px 18px;font-weight:600;position:relative;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:1.5rem;color:var(--cyan);transition:transform .25s;
+}
+details[open] summary::after{content:"−";color:var(--mag);transform:translateY(-50%) rotate(180deg)}
+summary:focus-visible{outline:2px solid var(--volt);outline-offset:-2px}
+details p{padding:0 18px 18px;color:var(--muted);font-size:.98rem;margin:0}
+
+.final{text-align:center}
+.final h2{margin-bottom:6px}
+footer{text-align:center;color:#6b7399;font-size:.78rem;line-height:1.5;padding:10px 0 0;border-top:1px solid rgba(255,255,255,.08);margin-top:20px}
+
+@media(min-width:640px){
+  body{font-size:18px}
+  .grid{grid-template-columns:1fr 1fr}
+  .panel>.in{padding:32px 34px}
+  .seg{min-width:64px;font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero h1,.cta{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CRONÔMETRO NO TOPO -->
+<header class="bar" role="timer" aria-live="off">
+  <p>Preço de lançamento de <b>R$ 19,90</b> acaba em</p>
+  <div class="clock">
+    <span class="seg" data-h>00</span><span class="sep">:</span>
+    <span class="seg" data-m>15</span><span class="sep">:</span>
+    <span class="seg" data-s>00</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Use a IA na<br>potência máxima</h1>
+    <p class="lead">O <strong>Protocolo Ômega</strong> é o método direto + a biblioteca de prompts prontos para fazer qualquer IA entregar respostas melhores, mais rápidas e prontas para usar. Sem curso longo. Sem enrolação.</p>
+
+    <div class="price-box">
+      <div class="old">De R$ 97,00 por apenas</div>
+      <div class="price"><small>R$</small>19,90</div>
+      <div class="once">Pagamento único. Acesso imediato.</div>
+    </div>
+
+    <!-- TROQUE O LINK ABAIXO PELO SEU LINK DE CHECKOUT -->
+    <div class="cta-wrap"><a class="cta" href="https://SEU-LINK-DE-CHECKOUT-AQUI">QUERO A POTÊNCIA MÁXIMA POR R$ 19,90</a></div>
+    <p class="cta-note">Compra segura. <b>7 dias de garantia</b> incondicional.</p>
+  </section>
+
+  <!-- O QUE É -->
+  <section>
+    <div class="panel"><div class="in">
+      <h2>O que é o Protocolo Ômega</h2>
+      <p>É um guia digital objetivo com uma biblioteca de <strong>mais de 150 prompts prontos</strong> e um método simples para você parar de receber respostas genéricas da IA e começar a receber resultado.</p>
+      <p>A maioria das pessoas usa 10% do que a IA consegue fazer, porque pergunta do jeito errado. O Ômega ensina a perguntar do jeito certo, em 3 camadas:</p>
+      <div class="layers">
+        <div class="layer"><span class="n">1</span><div><h3>Contexto</h3><p>Você diz à IA quem ela é, o que você precisa e para quem é.</p></div></div>
+        <div class="layer"><span class="n">2</span><div><h3>Comando</h3><p>Você pede a tarefa com formato, tom e tamanho definidos.</p></div></div>
+        <div class="layer"><span class="n">3</span><div><h3>Refino</h3><p>Você ajusta a resposta com perguntas-chave até ficar no ponto.</p></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- PRA QUE SERVE -->
+  <section>
+    <h2>Pra que serve</h2>
+    <div class="grid">
+      <div class="card"><h3>Escrever em minutos</h3><p>E-mails, textos, roteiros, propostas e posts com a sua voz, sem começar do zero.</p></div>
+      <div class="card"><h3>Estudar e aprender mais rápido</h3><p>Resumos, mapas mentais, explicações simples e simulados sob medida.</p></div>
+      <div class="card"><h3>Vender mais</h3><p>Ofertas, anúncios, descrições de produto e respostas para clientes.</p></div>
+      <div class="card"><h3>Automatizar o repetitivo</h3><p>Transforme tarefas de horas em rotinas de poucos cliques.</p></div>
+      <div class="card"><h3>Decidir com clareza</h3><p>Compare opções, analise dados e organize ideias em planos de ação.</p></div>
+      <div class="card"><h3>Trabalhar com qualquer IA</h3><p>Os modelos funcionam no ChatGPT, Claude, Gemini, Copilot e outras.</p></div>
+    </div>
+  </section>
+
+  <!-- PROVA SOCIAL -->
+  <!-- ATENÇÃO: substitua números e depoimentos por dados e relatos REAIS dos seus clientes antes de publicar. -->
+  <section>
+    <h2>Quem usou, aprovou</h2>
+    <div class="stats">
+      <div class="stat"><b>4,9/5</b><span>nota média dos clientes</span></div>
+      <div class="stat"><b>+2.300</b><span>acessos liberados</span></div>
+      <div class="stat"><b>7 dias</b><span>de garantia total</span></div>
+    </div>
+    <div class="grid">
+      <div class="panel"><div class="in quote">
+        <div class="avatar">ML</div>
+        <div><div class="stars">★★★★★</div>
+          <p>“Eu perdia horas escrevendo e-mails e propostas. Com os prompts do Ômega faço em 10 minutos o que levava uma tarde.”</p>
+          <div class="who"><b>Mariana L.</b>, social media</div></div>
+      </div></div>
+      <div class="panel"><div class="in quote">
+        <div class="avatar">RT</div>
+        <div><div class="stars">★★★★★</div>
+          <p>“Eu já usava IA, mas as respostas eram genéricas. O método de 3 camadas mudou tudo. Pelo preço, é absurdo de bom.”</p>
+          <div class="who"><b>Rafael T.</b>, designer freelancer</div></div>
+      </div></div>
+      <div class="panel"><div class="in quote">
+        <div class="avatar">CS</div>
+        <div><div class="stars">★★★★★</div>
+          <p>“Estudo para concurso e uso os prompts de resumo e revisão todo dia. Paguei menos que um lanche.”</p>
+          <div class="who"><b>Camila S.</b>, concurseira</div></div>
+      </div></div>
+      <div class="panel"><div class="in quote">
+        <div class="avatar">DM</div>
+        <div><div class="stars">★★★★★</div>
+          <p>“Apliquei na minha loja: descrições, anúncios e atendimento. Economizei muito tempo toda semana.”</p>
+          <div class="who"><b>Diego M.</b>, e-commerce</div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION / OFERTA -->
+  <section class="offer">
+    <div class="panel"><div class="in">
+      <h2>Tudo isso por R$ 19,90</h2>
+      <ul>
+        <li><strong>Guia Protocolo Ômega</strong> com o método de 3 camadas</li>
+        <li><strong>+150 prompts prontos</strong> para copiar e colar</li>
+        <li>Modelos para <strong>ChatGPT, Claude, Gemini</strong> e outras IAs</li>
+        <li><em>Bônus:</em> checklist do prompt perfeito</li>
+        <li><em>Bônus:</em> atualizações gratuitas do material</li>
+        <li><strong>Acesso imediato</strong> no seu e-mail</li>
+      </ul>
+      <div class="price-box">
+        <div class="old">Valor normal: R$ 97,00</div>
+        <div class="price"><small>R$</small>19,90</div>
+        <div class="once">Pagamento único, sem mensalidade.</div>
+      </div>
+      <div class="cta-wrap"><a class="cta" href="https://SEU-LINK-DE-CHECKOUT-AQUI">SIM, QUERO ATIVAR AGORA</a></div>
+      <p class="timer-line">Esse preço encerra em <span class="mini"><b data-h>00</b>:<b data-m>15</b>:<b data-s>00</b></span></p>
+      <p class="cta-note">Garantia de 7 dias: se não gostar, devolvemos 100% do seu dinheiro.</p>
+    </div></div>
+  </section>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section>
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>Preciso entender de tecnologia?</summary>
+      <p>Não. O material é escrito em linguagem simples e os prompts são de copiar e colar. Se você sabe usar o WhatsApp, consegue usar o Ômega.</p>
+    </details>
+    <details>
+      <summary>Funciona com qual IA?</summary>
+      <p>Com as principais: ChatGPT, Claude, Gemini, Copilot e similares. Você pode usar as versões gratuitas.</p>
+    </details>
+    <details>
+      <summary>Como eu recebo o acesso?</summary>
+      <p>Logo após a confirmação do pagamento, você recebe o acesso no e-mail cadastrado na compra. Se não encontrar, confira a caixa de spam.</p>
+    </details>
+    <details>
+      <summary>É assinatura ou pagamento único?</summary>
+      <p>Pagamento único de R$ 19,90. Sem mensalidade e sem cobrança surpresa.</p>
+    </details>
+    <details>
+      <summary>E se eu não gostar?</summary>
+      <p>Você tem 7 dias de garantia. É só pedir o reembolso e devolvemos o valor integral.</p>
+    </details>
+    <details>
+      <summary>É um curso longo em vídeo?</summary>
+      <p>Não. É um material direto ao ponto, para ler em poucos minutos e aplicar no mesmo dia.</p>
+    </details>
+    <details>
+      <summary>O preço de R$ 19,90 vai continuar?</summary>
+      <p>É um preço promocional por tempo limitado. Quando o cronômetro zerar, o valor volta ao normal.</p>
+    </details>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <h2>Sua IA pode render muito mais. Comece hoje.</h2>
+    <div class="cta-wrap"><a class="cta" href="https://SEU-LINK-DE-CHECKOUT-AQUI">LIBERAR MEU ACESSO POR R$ 19,90</a></div>
+    <p class="cta-note">Oferta encerra em <span class="mini"><b data-h>00</b>:<b data-m>15</b>:<b data-s>00</b></span></p>
+    <footer>
+      Os resultados variam conforme o uso e a dedicação de cada pessoa. Este produto não garante ganhos financeiros.
+      Este site não é afiliado ao Google, à OpenAI ou à Anthropic. Todas as marcas citadas pertencem aos seus respectivos donos.
+    </footer>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var KEY='omega_offer_end', DUR=15*60*1000, end=0;
+  try{ end=parseInt(localStorage.getItem(KEY),10)||0; }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,String(end)); }catch(e){} }
+  if(end<Date.now()){ end=Date.now()+DUR; save(); }
+  var H=document.querySelectorAll('[data-h]'),
+      M=document.querySelectorAll('[data-m]'),
+      S=document.querySelectorAll('[data-s]');
+  function p(n){ return (n<10?'0':'')+n; }
+  function put(list,v){ for(var i=0;i<list.length;i++) list[i].textContent=v; }
+  function tick(){
+    var left=end-Date.now();
+    if(left<=0){ end=Date.now()+DUR; save(); left=DUR; }
+    var s=Math.floor(left/1000);
+    put(H,p(Math.floor(s/3600)));
+    put(M,p(Math.floor(s%3600/60)));
+    put(S,p(s%60));
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
